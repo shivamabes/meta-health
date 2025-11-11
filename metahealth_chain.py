@@ -86,12 +86,21 @@ def main():
 
     metahealth_chain = MetaHealthChain(blockchain_provider, network_nodes)
 
+    def read_list(prompt_msg: str) -> list:
+        s = input(f"{prompt_msg} (comma separated, leave empty for none): ").strip()
+        return [item.strip() for item in s.split(',') if item.strip()] if s else []
+
+    id_input = input("Patient ID (default P12345): ").strip() or "P12345"
+    blood_type = input("Blood type (default A+): ").strip() or "A+"
+    allergies = read_list("Allergies")
+    recent_tests = read_list("Recent tests")
+
     patient_data = {
-        'id': 'P12345',
+        'id': id_input,
         'medical_record': {
-            'blood_type': 'A+',
-            'allergies': ['penicillin'],
-            'recent_tests': ['blood_panel', 'covid_test']
+            'blood_type': blood_type,
+            'allergies': allergies,
+            'recent_tests': recent_tests
         }
     }
 
